@@ -1,0 +1,68 @@
+#include <bits/stdc++.h>
+using namespace std;
+bool sorted(vector<int>b)
+{
+    for(int i=0;i<b.size()-1;i++)
+    {
+        if(b[i]>b[i+1])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+bool check(vector<int>&arr,int size)
+{
+    stack<int>st;
+    vector<int>b;
+    for(int i=0;i<size;i++)
+    {
+        int curr=arr[i];
+        if(st.empty())
+        {
+            st.push(curr);
+        }
+        else if(st.top()<curr)
+        {
+            while(!st.empty()&&st.top()<curr)
+            {
+             b.push_back(st.top());
+             st.pop();
+            }
+        }
+        st.push(curr);
+    }
+    while(!st.empty())
+    {
+        b.push_back(st.top());
+        st.pop();
+    }
+    return sorted(b);
+}
+int main() {
+	// your code goes here
+    stack<int> st;
+    int Number;
+    cin>>Number;
+    vector<bool>ans;
+    for(int i=0;i<Number;i++)
+    {
+        int size;
+        cin>>size;
+        vector<int>arr(size);
+        for(int i=0;i<size;i++)
+        {
+            cin>>arr[i];
+        }
+        ans.push_back(check(arr,size));
+    }
+    for(int i=0;i<ans.size();i++)
+    {
+        if(ans[i]==0){
+        cout<<"No"<<endl;}
+        else
+        {
+            cout<<"Yes"<<endl;
+        }
+    }
+}
